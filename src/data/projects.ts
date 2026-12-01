@@ -11,14 +11,15 @@ export interface ProjectItem {
 
 export const PROJECTS: readonly ProjectItem[] = [
   {
-    id: "full-stack-web-app",
-    title: "Full-Stack Web App",
+    id: "portfolio-website",
+    title: "Portfolio Website",
     category: "Web Engineering",
     description:
-      "Modular full-stack web platform built with Node.js and modern React architecture, featuring structured API routes, responsive editorial UI, and role-aware workflows.",
-    techStack: ["Node.js", "TypeScript", "Next.js", "REST API"],
-    liveUrl: "https://github.com/Jandev12",
-    githubUrl: "https://github.com/Jandev12",
+      "Personal developer portfolio built with Next.js, TypeScript, and Tailwind CSS, featuring interactive certification inspection, resume viewing, and responsive editorial design.",
+    techStack: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
+    liveUrl: "https://github.com/Jandev12/websiteportfolio",
+    githubUrl: "https://github.com/Jandev12/websiteportfolio",
+    image: "/images/projects/website.png",
   },
   {
     id: "android-mobile-app",
