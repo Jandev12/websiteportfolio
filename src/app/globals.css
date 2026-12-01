@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF6F0;
+  --color-nude: #EBD9C8;
+  --color-terracotta: #C05A3E;
+  --color-deep-terracotta: #9E442C;
+  --color-gold: #C89D54;
+  --color-espresso: #2C221E;
+  --color-warm-taupe: #6E5D55;
+}
+
+@theme inline {
+  --font-editorial: var(--font-playfair-display, Georgia), serif;
+  --font-sans: var(--font-plus-jakarta-sans, system-ui), -apple-system, sans-serif;
+}
+
+:root {
+  --color-bg-cream: #FAF6F0;
+  --color-surface-nude: #EBD9C8;
+  --color-accent-terracotta: #C05A3E;
+  --color-accent-deep-terracotta: #9E442C;
+  --color-accent-gold: #C89D54;
+  --color-text-espresso: #2C221E;
+  --color-text-warm-taupe: #6E5D55;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg-cream);
+    color: var(--color-text-espresso);
+  }
+}
+
+/* Subtle editorial paper texture across the viewport without blocking pointer input */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Diagonal gold sheen sweep on interactive cards and buttons */
+.gold-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(200, 157, 84, 0.22) 48%,
+    rgba(250, 246, 240, 0.28) 52%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gold-sheen:hover::after,
+.gold-sheen:focus-visible::after {
+  transform: translateX(125%);
+}
+
+/* Scroll and entrance slide reveals */
+.reveal-up,
+.reveal-left,
+.reveal-right {
+  opacity: 0;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translateY(28px);
+}
+
+.reveal-left {
+  transform: translateX(-28px);
+}
+
+.reveal-right {
+  transform: translateX(28px);
+}
+
+.reveal-up.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes sectionArrive {
+  0% {
+    opacity: 0.72;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-arrived {
+  animation: sectionArrive 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @layer base {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  .gold-sheen::after {
+    transition: none;
+    transform: translateX(-125%);
+  }
+
+  .gold-sheen:hover::after,
+  .gold-sheen:focus-visible::after {
+    transform: translateX(-125%);
+  }
+
+  .reveal-up,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .section-arrived {
+    animation: none;
+  }
+}
