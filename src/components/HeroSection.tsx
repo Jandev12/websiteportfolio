@@ -91,50 +91,60 @@ export function HeroSection() {
         <div className="lg:col-span-5">
           <RevealOnScroll direction="right" delayMs={140} sectionId="home">
             <div className="relative mx-auto max-w-sm">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[999px] rounded-b-3xl border-2 border-gold"
-              />
-
-              <div className="relative overflow-hidden rounded-t-[999px] rounded-b-3xl border border-nude bg-gradient-to-b from-nude/80 via-nude/55 to-cream px-8 pt-14 pb-10 shadow-md">
-                <div className="mx-auto flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-2 border-gold bg-espresso shadow-sm">
-                  {PROFILE.profileImage ? (
-                    <img
-                      src={PROFILE.profileImage}
-                      alt={PROFILE.fullName}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <span className="font-editorial text-3xl font-semibold tracking-wider text-cream">
-                      {PROFILE.monogram}
-                    </span>
-                  )}
+              <div className="relative overflow-hidden rounded-3xl border-2 border-espresso/15 bg-cream shadow-lg">
+                <div className="flex items-center justify-between bg-espresso px-5 py-3 text-xs text-cream">
+                  <span className="font-editorial font-semibold tracking-wider">
+                    {PROFILE.monogram} &bull; PORTFOLIO ID
+                  </span>
+                  <span className="rounded-full bg-terracotta px-2.5 py-0.5 text-xs font-semibold text-cream">
+                    BSIT 4th Yr
+                  </span>
                 </div>
 
-                <div className="mt-6 text-center">
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta">
-                    Binalbagan, PH
-                  </p>
-                  <p className="mt-2 font-editorial text-2xl font-semibold text-espresso">
-                    {PROFILE.shortName}
-                  </p>
-                  <p className="mt-1 text-sm text-warm-taupe">
-                    BSIT 4th Year • {PROFILE.socials.githubHandle}
-                  </p>
-                </div>
+                <div className="p-6">
+                  <div className="flex items-center gap-4">
+                    <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-gold bg-cream shadow-xs">
+                      {PROFILE.profileImage ? (
+                        <img
+                          src={PROFILE.profileImage}
+                          alt={PROFILE.fullName}
+                          className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-espresso">
+                          <span className="font-editorial text-2xl font-semibold tracking-wider text-cream">
+                            {PROFILE.monogram}
+                          </span>
+                        </div>
+                      )}
+                    </div>
 
-                <div className="mt-7 grid grid-cols-3 gap-2 border-t border-gold/40 pt-5 text-center">
-                  <div className="rounded-xl bg-cream/85 px-2 py-2.5">
-                    <p className="text-xs font-semibold text-espresso">Web</p>
-                    <p className="mt-0.5 text-[11px] text-warm-taupe">Full-Stack</p>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
+                        Binalbagan, PH
+                      </p>
+                      <p className="mt-1 font-editorial text-xl font-semibold leading-snug text-espresso">
+                        {PROFILE.shortName}
+                      </p>
+                      <p className="mt-1 text-xs font-medium text-warm-taupe">
+                        {PROFILE.socials.githubHandle}
+                      </p>
+                    </div>
                   </div>
-                  <div className="rounded-xl bg-cream/85 px-2 py-2.5">
-                    <p className="text-xs font-semibold text-espresso">Mobile</p>
-                    <p className="mt-0.5 text-[11px] text-warm-taupe">Android</p>
-                  </div>
-                  <div className="rounded-xl bg-cream/85 px-2 py-2.5">
-                    <p className="text-xs font-semibold text-espresso">Security</p>
-                    <p className="mt-0.5 text-[11px] text-warm-taupe">Python/Net</p>
+
+                  <div className="mt-5 grid grid-cols-3 gap-2 border-t border-nude pt-4 text-center">
+                    <div className="rounded-xl border border-gold/45 bg-nude/30 px-2 py-2.5">
+                      <p className="text-xs font-semibold text-espresso">Web</p>
+                      <p className="mt-0.5 text-[11px] text-warm-taupe">Full-Stack</p>
+                    </div>
+                    <div className="rounded-xl border border-gold/45 bg-nude/30 px-2 py-2.5">
+                      <p className="text-xs font-semibold text-espresso">Mobile</p>
+                      <p className="mt-0.5 text-[11px] text-warm-taupe">Android</p>
+                    </div>
+                    <div className="rounded-xl border border-gold/45 bg-nude/30 px-2 py-2.5">
+                      <p className="text-xs font-semibold text-espresso">Security</p>
+                      <p className="mt-0.5 text-[11px] text-warm-taupe">Python/Net</p>
+                    </div>
                   </div>
                 </div>
               </div>
